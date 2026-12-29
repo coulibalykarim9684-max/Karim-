@@ -1,0 +1,6 @@
+{
+  "name": "Clarté — Gestion de budget",
+  "description": "Application personnelle de suivi des revenus, dépenses, budgets par catégorie et objectifs d'épargne avec sauvegarde synchronisée.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

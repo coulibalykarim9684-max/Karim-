@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Préférences d'affichage et devise de l'utilisateur pour la gestion du budget.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Devise principale utilisée pour afficher les montants.",
+          "enum": ["EUR", "USD", "CHF", "CAD", "GBP", "XOF"]
+        },
+        "monthlyIncomeTarget": {
+          "type": "number",
+          "description": "Objectif mensuel de revenus de référence."
+        },
+        "demoSeeded": {
+          "type": "boolean",
+          "description": "Indique si le jeu de données d'exemple a déjà été chargé."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": ["ownerId", "currency", "monthlyIncomeTarget", "demoSeeded", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Opération financière individuelle (revenu ou dépense).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Nature de l'opération.",
+          "enum": ["income", "expense"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Montant strictement positif de l'opération."
+        },
+        "category": {
+          "type": "string",
+          "description": "Clé de catégorie budgétaire.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Libellé court de l'opération.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "description": "Date comptable au format YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Mois comptable au format YYYY-MM pour le filtrage.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Moyen de paiement utilisé.",
+          "enum": ["card", "transfer", "cash", "direct_debit", "other"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Note complémentaire facultative.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": ["ownerId", "type", "amount", "category", "description", "date", "monthKey", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "CategoryBudget": {
+      "title": "CategoryBudget",
+      "description": "Plafond budgétaire mensuel attribué à une catégorie de dépenses.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Clé de catégorie de dépenses.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "monthlyLimit": {
+          "type": "number",
+          "description": "Plafond mensuel strictement positif."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": ["ownerId", "category", "monthlyLimit", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Objectif d'épargne personnel avec progression et échéance.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth du propriétaire.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nom de l'objectif d'épargne.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "targetAmount": {
+          "type": "number",
+          "description": "Montant cible strictement positif."
+        },
+        "currentAmount": {
+          "type": "number",
+          "description": "Montant déjà épargné."
+        },
+        "targetDate": {
+          "type": "string",
+          "description": "Date cible facultative au format YYYY-MM-DD ou chaîne vide.",
+          "minLength": 0,
+          "maxLength": 10,
+          "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "colorKey": {
+          "type": "string",
+          "description": "Palette d'accent associée à la jauge.",
+          "enum": ["teal", "slate", "emerald", "amber", "indigo"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": ["ownerId", "name", "targetAmount", "currentAmount", "targetDate", "colorKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Préférences privées de l'utilisateur (document unique 'preferences')."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Revenus et dépenses privés appartenant à l'utilisateur."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/CategoryBudget" },
+      "description": "Plafonds budgétaires mensuels par catégorie appartenant à l'utilisateur."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Objectifs d'épargne personnels appartenant à l'utilisateur."
+    }
+  }
+}
